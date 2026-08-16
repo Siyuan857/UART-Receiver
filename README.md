@@ -1,18 +1,29 @@
-# UART-Receiver
+# UART Receiver
 
 ## Overview
 
-This project implements a simple UART receiver in VHDL with a self-checking testbench.
+This project implements a simple and reusable UART receiver in VHDL with a self-checking testbench.
 
-Default configuration:
+The receiver is written using a standard **one-process FSM architecture**, in which the state transitions, counters, data registers, and control outputs are handled within a single synchronous process. This structure keeps the RTL compact and clear while providing good portability and scalability for different FPGA platforms and system configurations.
 
-* Clock: 50 MHz
-* Baud rate: 9600
+The clock frequency and baud rate are configurable through VHDL generics, allowing the same RTL module to be reused without modifying the internal design.
+
+The current implementation supports the standard **8N1 UART format**:
+
+* Clock: 50 MHz by default
+* Baud rate: 9600 by default
 * Data: 8 bits
 * Parity: None
 * Stop bit: 1
-* Format: 8N1
 * Bit order: LSB first
+
+Parity checking is **not included** in the current implementation. If parity support is required, an additional FSM state, such as `PARITY_BIT`, can be inserted directly between `DATA_BITS` and `STOP_BIT`:
+
+```text
+IDLE -> START_BIT -> DATA_BITS -> PARITY_BIT -> STOP_BIT -> IDLE
+```
+
+This FSM-based architecture therefore allows functions such as parity checking, configurable data width, additional stop bits, and error detection to be extended without significantly changing the overall receiver structure.
 
 Files:
 
@@ -26,7 +37,7 @@ tb_uart_rx.vhd
 The receiver contains:
 
 1. A two-flip-flop synchronizer for the asynchronous `uart_rx` input.
-2. A finite-state machine with four states:
+2. A standard one-process finite-state machine with four states:
 
 ```text
 IDLE -> START_BIT -> DATA_BITS -> STOP_BIT -> IDLE
@@ -206,11 +217,11 @@ rx_count
 
 If all assertions pass, the basic UART receiver logic is functioning correctly.
 
+---
+
 ## Reference
 
-The UART receiver design and RTL coding methodology are based on concepts presented in:
-
-**Pong P. Chu**, *RTL Hardware Design Using VHDL: Coding for Efficiency, Portability, and Scalability*. Wiley-Interscience, 2006. ISBN: 978-0-471-72092-8.
+**Pong P. Chu**, *RTL Hardware Design Using VHDL: Coding for Efficiency, Portability, and Scalability*. Wiley-Interscience, 2006.
 
 Relevant topics include:
 
@@ -219,4 +230,3 @@ Relevant topics include:
 * Parameterized RTL design
 * UART receiver implementation
 * Coding practices for portability and scalability
-
