@@ -29,7 +29,7 @@ Files:
 
 ```text
 uart_rx.vhd
-tb_uart_rx.vhd
+uart_rx_tb.vhd
 ```
 
 ## UART Receiver
@@ -106,7 +106,7 @@ generic (
 
 ## Testbench
 
-`tb_uart_rx.vhd` is a self-checking testbench.
+`uart_rx_tb.vhd` is a self-checking testbench.
 
 It contains:
 
@@ -185,12 +185,12 @@ uart_rx.vhd
 to **Design Sources** and:
 
 ```text
-tb_uart_rx.vhd
+uart_rx_tb.vhd
 ```
 
 to **Simulation Sources**.
 
-Set `tb_uart_rx` as the simulation top and run:
+Set `uart_rx_tb` as the simulation top and run:
 
 ```text
 Run Behavioral Simulation
