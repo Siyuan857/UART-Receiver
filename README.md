@@ -206,3 +206,17 @@ rx_count
 
 If all assertions pass, the basic UART receiver logic is functioning correctly.
 
+## Reference
+
+The UART receiver design and RTL coding methodology are based on concepts presented in:
+
+**Pong P. Chu**, *RTL Hardware Design Using VHDL: Coding for Efficiency, Portability, and Scalability*. Wiley-Interscience, 2006. ISBN: 978-0-471-72092-8.
+
+Relevant topics include:
+
+* Finite-state machine design
+* Register-transfer methodology
+* Parameterized RTL design
+* UART receiver implementation
+* Coding practices for portability and scalability
+
